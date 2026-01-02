@@ -1,0 +1,81 @@
+GIT筆記
+
+開發的功能可能不在最新分支上
+
+要做的事
+
+假設我要在feat/item-id開發我自己的功能
+
+然後大家正在開發的最完整版專案在feat/i18n-refactor
+
+那要做的是
+
+把「最新完整分支」合進你的功能分支
+
+也就是：
+
+讓 feat/item-id 追上 feat/i18n-refactor
+
+三、實際操作步驟（CLI 指令）
+Step 0：確認目前在哪個分支
+git status
+
+
+確保你在：
+
+On branch feat/item-id
+
+Step 1：更新本地遠端資訊（很重要）
+git fetch origin
+
+Step 2：把「最新分支」合進你自己的分支
+作法 A：merge（最安全、好理解）
+git merge origin/feat/i18n-refactor
+
+
+可能結果：
+
+✅ 沒衝突 → 直接完成
+
+⚠️ 有衝突 → 進入衝突解決流程
+
+Step 3：如果有衝突（正常且預期）
+git status
+
+
+找出衝突檔案後：
+
+手動解衝突
+
+加入暫存區
+
+git add <檔案>
+
+
+完成 merge
+
+git commit
+
+Step 4：驗證你的功能
+
+專案是否能跑
+
+數位查證（item-id）功能是否正常
+
+i18n 是否未被破壞
+
+Step 5：推回你的分支
+git push origin feat/item-id
+
+四、等你確認 OK 之後，才做這一步
+
+當你確定：
+
+feat/item-id 已包含 feat/i18n-refactor
+
+功能在新架構下正常
+
+再由你或主責者執行：
+
+git checkout feat/i18n-refactor
+git merge feat/item-id

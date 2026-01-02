@@ -1,0 +1,7 @@
+git checkout feat/product-energy
+git fetch origin
+git rebase origin/feat/i18n-refactor
+git push origin feat/product-energy --force-with-lease
+
+
+情境：我在feat/product-energy開發，公司開發版在origin/feat/i18n-refactor
